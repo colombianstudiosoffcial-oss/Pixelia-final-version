@@ -1,22 +1,59 @@
-      - name: Align Kotlin dependencies
+name: Pixelia Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Prepare app
         run: |
-          cat > kotlin-alignment.gradle <<'EOF'
-          allprojects {
-            configurations.configureEach {
-              resolutionStrategy.eachDependency { details ->
-                if (details.requested.group == "org.jetbrains.kotlin" &&
-                    ["kotlin-stdlib", "kotlin-stdlib-jdk7", "kotlin-stdlib-jdk8"].contains(details.requested.name)) {
-                  details.useVersion "1.8.22"
-                  details.because "Keep Kotlin standard library modules on one compatible version"
-                }
-              }
-            }
+          mkdir -p www
+          cp index.html www/index.html
+          if [ -f pixelia-logo.png ]; then
+            cp pixelia-logo.png www/pixelia-logo.png
+          fi
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.colombianstudios.pixelia",
+            "appName": "Pixelia",
+            "webDir": "www"
           }
           EOF
+
+      - name: Add Android
+        run: npx cap add android
+
+      - name: Sync Android
+        run: npx cap sync android
 
       - name: Build APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew --init-script ../kotlin-alignment.gradle assembleDebug
-          
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pixelia-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk

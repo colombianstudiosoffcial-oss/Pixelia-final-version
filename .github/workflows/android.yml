@@ -6,25 +6,27 @@ on:
 
 jobs:
   build:
+    name: Build Pixelia APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: Install Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
 
-      - name: Setup Node
+      - name: Install Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Prepare app
+      - name: Verify source files
         run: |
+          test -f index.html
           mkdir -p www
           cp index.html www/index.html
 
@@ -32,6 +34,8 @@ jobs:
             cp pixelia-logo.png www/pixelia-logo.png
           fi
 
+      - name: Configure Capacitor
+        run: |
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
 
@@ -43,20 +47,20 @@ jobs:
           }
           EOF
 
-      - name: Add Android
+      - name: Create Android project
         run: npx cap add android
 
-      - name: Sync Android
+      - name: Synchronize Android
         run: npx cap sync android
 
-      - name: Align Kotlin dependencies
+      - name: Align Kotlin libraries
         run: |
           cat > kotlin-alignment.gradle <<'EOF'
           allprojects {
             configurations.configureEach {
               resolutionStrategy.eachDependency { details ->
                 if (details.requested.group == "org.jetbrains.kotlin" &&
-                    ["kotlin-stdlib", "kotlin-stdlib-jdk7", "kotlin-stdlib-jdk8"].contains(details.requested.name)) {
+                    details.requested.name.startsWith("kotlin-stdlib")) {
                   details.useVersion "1.8.22"
                 }
               }

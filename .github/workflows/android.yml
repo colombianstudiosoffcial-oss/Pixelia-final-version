@@ -6,36 +6,32 @@ on:
 
 jobs:
   build:
-    name: Build Pixelia APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Install Java
+      - name: Instalar Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
 
-      - name: Install Node.js
+      - name: Instalar Node
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Verify source files
+      - name: Preparar Pixelia
+        shell: bash
         run: |
-          test -f index.html
+          set -e
           mkdir -p www
           cp index.html www/index.html
-
           if [ -f pixelia-logo.png ]; then
             cp pixelia-logo.png www/pixelia-logo.png
           fi
-
-      - name: Configure Capacitor
-        run: |
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
 
@@ -47,13 +43,13 @@ jobs:
           }
           EOF
 
-      - name: Create Android project
+      - name: Crear Android
         run: npx cap add android
 
-      - name: Synchronize Android
+      - name: Sincronizar Android
         run: npx cap sync android
 
-      - name: Align Kotlin libraries
+      - name: Configurar Kotlin
         run: |
           cat > kotlin-alignment.gradle <<'EOF'
           allprojects {
@@ -68,13 +64,13 @@ jobs:
           }
           EOF
 
-      - name: Build APK
+      - name: Compilar APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew --init-script ../kotlin-alignment.gradle assembleDebug
 
-      - name: Upload APK
+      - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: Pixelia-APK

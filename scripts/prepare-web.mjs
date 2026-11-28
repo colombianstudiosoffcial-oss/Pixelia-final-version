@@ -7,7 +7,7 @@ const webDir = resolve(projectRoot, "www");
 
 await mkdir(webDir, { recursive: true });
 
-for (const file of ["index.html", "pixelia-logo.png"]) {
+for (const file of ["index.html", "styles.css", "app.js", "pixelia-logo.png"]) {
   await copyFile(resolve(projectRoot, file), resolve(webDir, file));
 }
 

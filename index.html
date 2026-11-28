@@ -7,8 +7,8 @@
 <main id="home"><section class="hero"><div class="eyebrow">Colombian Studios · Gaming Hub</div><h1>Juega. Descubre.<br><em>Comparte.</em></h1><p>Explora juegos independientes de la comunidad Pixelia, encuentra experiencias para PC o móvil y publica tus propias creaciones.</p><div class="actions"><button onclick="view('explore')">🎮 Explorar juegos</button><button class="secondary" onclick="view('publish')">🚀 Publicar juego</button></div></section><section class="section"><div class="head"><div><h2>Juegos destacados</h2><p class="muted">Experiencias aprobadas por la comunidad.</p></div><button class="secondary" onclick="loadGames()">Actualizar</button></div><div id="featured" class="grid"><div class="card muted">Cargando…</div></div></section><section class="section grid"><article class="card"><h3>🎮 Comunidad creativa</h3><p class="muted">Juegos hechos por desarrolladores y creadores que publican en Pixelia.</p></article><article class="card"><h3>📱 Compatible</h3><p class="muted">Filtra experiencias para móvil, PC o ambas plataformas.</p></article><article class="card"><h3>🛡️ Revisión</h3><p class="muted">Los juegos se envían a revisión antes de aparecer públicamente.</p></article></section></main>
 <section id="explore" class="section hidden"><div class="head"><div><h2>Explorar juegos</h2><p class="muted">Biblioteca de Pixelia</p></div><button class="secondary" onclick="loadGames()">Actualizar</button></div><div class="filters"><input class="search" id="search" placeholder="Buscar juegos…" oninput="renderGames()"><select id="platFilter" onchange="renderGames()"><option value="all">Todas las plataformas</option><option value="mobile">Móvil</option><option value="pc">PC</option></select><select id="catFilter" onchange="renderGames()"><option value="all">Todas las categorías</option></select></div><div id="gameGrid" class="grid" style="margin-top:15px"></div></section>
 <section id="publish" class="section hidden"><div class="card form"><h2>Publicar una creación</h2><p class="muted">Sube un ZIP de tu juego. Juegos web: incluye un <b>index.html</b> dentro del ZIP. El envío quedará pendiente de revisión.</p><div id="pubNotice" class="notice">Inicia sesión para publicar.</div><form id="pubForm"><div class="field"><label>Nombre del juego</label><input id="title" required maxlength="80"></div><div class="field"><label>Descripción</label><textarea id="desc" required maxlength="1500"></textarea></div><div class="field"><label>Tipo de juego</label><select id="type"><option value="2d">2D</option><option value="3d">3D</option></select></div><div class="field"><label>Plataformas</label><select id="platform"><option value="both">PC y móvil</option><option value="mobile">Solo móvil</option><option value="pc">Solo PC</option></select></div><div class="field"><label>Rendimiento recomendado</label><select id="tier"><option value="lite">Lite — equipos básicos</option><option value="balanced" selected>Balanced — recomendado</option><option value="power">Power — equipos potentes</option></select></div><div class="field"><label>Categoría</label><select id="category"></select></div><div class="field"><label>Archivo del juego (.zip)</label><input id="zip" type="file" accept=".zip,application/zip" required><small class="muted">Máximo 250 MB en esta interfaz.</small></div><div class="field"><label>Portada (opcional)</label><input id="cover" type="file" accept="image/*"></div><button id="submitGame" type="submit">Enviar a revisión</button></form></div></section>
-<section id="account" class="section hidden"><div class="card form"><h2>Cuenta</h2><p class="muted">Crea tu cuenta o inicia sesión.</p><div class="field"><label>Correo</label><input id="email" type="email" autocomplete="email"></div><div class="field"><label>Contraseña</label><input id="password" type="password" minlength="6" autocomplete="current-password"></div><div class="flex"><button onclick="signIn()">Entrar</button><button class="secondary" onclick="signUp()">Registrarme</button></div><div class="field"><label>Nombre de usuario (opcional al registrarse)</label><input id="username" maxlength="30"></div><button class="secondary" onclick="signOut()">Cerrar sesión</button><div id="authMsg" class="notice hidden"></div></div></section>
-<section id="admin" class="section hidden"><div class="head"><div><h2>Panel de moderación</h2><p class="muted">Revisa envíos pendientes.</p></div><button class="secondary" onclick="loadAdmin()">Actualizar</button></div><div id="adminGrid" class="grid"></div></section>
+<section id="account" class="section hidden"><div class="card form"><h2>Cuenta</h2><p class="muted">Crea tu cuenta o inicia sesión.</p><div class="field"><label>Correo</label><input id="email" type="email" autocomplete="email"></div><div class="field"><label>Contraseña</label><input id="password" type="password" minlength="6" autocomplete="current-password"></div><div class="flex"><button onclick="signIn()">Entrar</button><button class="secondary" onclick="signUp()">Registrarme</button></div><div class="field"><label>Nombre de usuario (opcional al registrarse)</label><input id="username" maxlength="30"></div><button class="secondary" onclick="signOut()">Cerrar sesión</button><div id="developerApply" class="notice"><h3>Cuenta de desarrollador</h3><p class="muted">Solicita permiso para publicar tus juegos en Pixelia.</p><div class="field"><label>Cuéntanos sobre ti y tus juegos</label><textarea id="devMessage" maxlength="1200" placeholder="Qué tipo de juegos creas..."></textarea></div><div class="field"><label>Portafolio o sitio web (opcional)</label><input id="devPortfolio" type="url" placeholder="https://..."></div><button onclick="submitDeveloperApplication()">Solicitar aprobación</button><p id="devApplyStatus" class="muted"></p></div><div id="authMsg" class="notice hidden"></div></div></section>
+<section id="admin" class="section hidden"><div class="head"><div><h2>Panel de moderación</h2><p class="muted">Revisa envíos pendientes.</p></div><button class="secondary" onclick="loadAdmin()">Actualizar</button></div><div id="adminGrid" class="grid"></div><section class="section"><div class="head"><div><h2>Solicitudes de desarrollador</h2><p class="muted">Aprueba o rechaza cuentas que quieran publicar juegos.</p></div></div><div id="devAdminGrid" class="grid"></div></section></section>
 <footer class="foot"><div class="brand"><b>PIXELIA</b></div><p>Colombian Studios — Juegos independientes, comunidad y creatividad.</p><p>Los archivos enviados pasan por revisión. Comparte únicamente contenido del que tengas derechos.</p></footer></div><div id="toast" class="toast"></div><div id="modal" class="modal hidden" onclick="if(event.target.id==='modal')closeModal()"><div class="modalbox"><div class="head"><h2 id="modalTitle">Juego</h2><button class="secondary" onclick="closeModal()">Cerrar</button></div><div id="modalBody"></div></div></div>
 <script>
 const URL='https://fwbdbkdyepiqjohtgico.supabase.co',KEY='sb_publishable_F-QQIxycGsdSnJVJPapbpA_JqxDW1Xj';const sb=window.supabase?.createClient(URL,KEY);let user=null,profile=null,games=[],cats=[],favorites=new Set(),adminMode=false;
@@ -30,4 +30,80 @@ async function fav(id){if(!user)return say('Inicia sesión para guardar favorito
 async function launch(id){let g=games.find(x=>x.id===id);if(!g)return;let path=g.package_path;if(!path)return say('El paquete de juego no está disponible');try{let{data,error}=await sb.storage.from('game-packages').createSignedUrl(path,3600);if(error)throw error;let res=await fetch(data.signedUrl);if(!res.ok)throw new Error('No se pudo descargar el paquete');let blob=await res.blob();let zip=await JSZip.loadAsync(blob);let file=zip.file(/(^|\/)index\.html$/i);if(!file)throw new Error('El ZIP no contiene index.html. Este visor solo abre juegos web.');let html=await file.async('string');let win=window.open('','_blank');if(!win){showModal(g.title,'El navegador bloqueó la ventana emergente. Permite ventanas para abrir el juego.');return}win.document.open();win.document.write(html);win.document.close();await sb.from('game_events').insert({user_id:user?.id||null,game_id:id,event_type:'launch'});}catch(e){say('Error al abrir: '+e.message)}}
 async function report(id){if(!user)return say('Inicia sesión para reportar');let reason=prompt('Motivo del reporte (contenido inapropiado, error, etc.)');if(!reason)return;let details=prompt('Detalles opcionales')||'';let{error}=await sb.from('reports').insert({reporter_id:user.id,game_id:id,reason,details});say(error?error.message:'Reporte enviado a moderación')}
 $('pubForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return say('Inicia sesión primero');let zip=$('zip').files[0],cover=$('cover').files[0];if(!zip)return say('Selecciona un ZIP');if(zip.size>250*1024*1024)return say('Archivo demasiado grande (250 MB max.)');let b=$('submitGame');b.disabled=true;b.textContent='Subiendo…';try{let pkg=user.id+'/'+Date.now()+'-'+zip.name.replace(/[^\w.\-]/g,'_');let{error:up}=await sb.storage.from('game-packages').upload(pkg,zip,{contentType:'application/zip',upsert:false});if(up)throw up;let coverPath=null;if(cover){coverPath=user.id+'/'+Date.now()+'-'+cover.name.replace(/[^\w.\-]/g,'_');let{error:cu}=await sb.storage.from('game-covers').upload(coverPath,cover,{upsert:false});if(cu)throw cu}let payload={creator_id:user.id,title:$('title').value.trim(),slug:slug($('title').value),description:$('desc').value.trim(),cover_path:coverPath,package_path:pkg,package_size:zip.size,game_type:$('type').value,platform:$('platform').value,tier:$('tier').value,status:'pending'};let{data,error:ins}=await sb.from('games').insert(payload).select('id').single();if(ins)throw ins;if($('category').value){let{error:ce}=await sb.from('game_categories').insert({game_id:data.id,category_id:$('category').value});if(ce)console.warn(ce)}say('¡Juego enviado! Pendiente de revisión.');e.target.reset()}catch(err){console.error(err);say('Error de publicación: '+err.message)}finally{b.disabled=false;b.textContent='Enviar a revisión'}});
-async function loadAdmin(){if(!adminMode){$('adminGrid').innerHTML='<div class="card">No tienes permiso de moderación.</div>';return}let{data,error}=await sb.from('games').select('*').eq('status','pending').order('created_at',{ascending:true});if(error){$('adminGrid').innerHTML='<div class="card">Error: '+safe(error.message)+'</div>';return}let rows=d
+async function loadAdmin(){if(!adminMode){$('adminGrid').innerHTML='<div class="card">No tienes permiso de moderación.</div>';return}let{data,error}=await sb.from('games').select('*').eq('status','pending').order('created_at',{ascending:true});if(error){$('adminGrid').innerHTML='<div class="card">Error: '+safe(error.message)+'</div>';return}
+async function loadAdmin(){
+ if(!adminMode){$('adminGrid').innerHTML='<div class="card">No tienes permiso de moderación.</div>';return}
+ await Promise.all([loadPendingGames(),loadDeveloperApplications()]);
+}
+async function loadPendingGames(){
+ const {data,error}=await sb.from('games').select('*').eq('status','pending').order('created_at',{ascending:true});
+ if(error){$('adminGrid').innerHTML='<div class="card">Error: '+safe(error.message)+'</div>';return}
+ const rows=data||[];
+ $('adminGrid').innerHTML=rows.length?rows.map(g=>'<article class="card"><h3>'+safe(g.title)+'</h3><p class="muted">'+safe(g.description||'Sin descripción')+'</p><p class="muted">Plataforma: '+safe(g.platform)+' · Tipo: '+safe(g.game_type)+' · Tamaño: '+(g.package_size?Math.round(g.package_size/1048576)+' MB':'N/D')+'</p><p class="muted">Desarrollador: '+safe(g.creator_id)+'</p><div class="adminrow"><button onclick="moderateGame(\''+g.id+'\',\'approved\')">✓ Aprobar</button><button class="danger" onclick="moderateGame(\''+g.id+'\',\'rejected\')">Rechazar</button></div></article>').join(''):'<div class="card muted">No hay juegos pendientes.</div>';
+}
+async function moderateGame(id,status){
+ if(!adminMode)return say('No tienes permiso');
+ const note=status==='rejected'?(prompt('Motivo del rechazo (opcional):')||''):'Aprobado por moderación';
+ const {data,error}=await sb.from('games').update({status,rejection_reason:status==='rejected'?note:null}).eq('id',id).eq('status','pending').select('id').maybeSingle();
+ if(error)return say('No se pudo actualizar: '+error.message);
+ if(!data)return say('El juego ya fue revisado o no existe');
+ const {error:auditError}=await sb.from('moderation_actions').insert({moderator_id:user.id,game_id:id,action:status,note});
+ if(auditError)console.warn('No se guardó el registro de moderación:',auditError.message);
+ say(status==='approved'?'¡Juego aprobado! Ya puede aparecer en Explorar.':'Juego rechazado.');
+ await loadPendingGames();await loadGames();
+}
+let devApplications=[];
+async function loadDeveloperApplications(){
+ const host=$('devAdminGrid');
+ if(profile?.role!=='admin'&&profile?.role!=='moderator'){host.innerHTML='<div class="card muted">Solo el equipo de moderación puede revisar solicitudes.</div>';return}
+ const {data,error}=await sb.from('developer_applications').select('*').eq('status','pending').order('created_at',{ascending:true});
+ if(error){host.innerHTML='<div class="card">Error al cargar solicitudes: '+safe(error.message)+'</div>';return}
+ devApplications=data||[];
+ if(!devApplications.length){host.innerHTML='<div class="card muted">No hay solicitudes pendientes.</div>';return}
+ const ids=[...new Set(devApplications.map(a=>a.user_id))];
+ const {data:people}=await sb.from('profiles').select('id,username,display_name,role').in('id',ids);
+ const byId=new Map((people||[]).map(p=>[p.id,p]));
+ host.innerHTML=devApplications.map(a=>{const p=byId.get(a.user_id)||{};return '<article class="card"><h3>'+safe(p.display_name||p.username||'Nuevo desarrollador')+'</h3><p class="muted">Usuario: '+safe(p.username||a.user_id)+'</p><p>'+safe(a.message||'Sin mensaje')+'</p>'+(a.portfolio_url?'<p><a href="'+safe(a.portfolio_url)+'" target="_blank" rel="noopener">Ver portafolio ↗</a></p>':'')+'<p class="muted">Solicitud: '+new Date(a.created_at).toLocaleString()+'</p><div class="adminrow">'+(profile?.role==='admin'?'<button onclick="reviewDeveloperApplication(\''+a.id+'\',\'approved\')">✓ Aprobar desarrollador</button>':'')+'<button class="danger" onclick="reviewDeveloperApplication(\''+a.id+'\',\'rejected\')">Rechazar</button></div></article>'}).join('');
+}
+async function reviewDeveloperApplication(id,status){
+ const app=devApplications.find(x=>x.id===id);if(!app)return say('Solicitud no encontrada');
+ if(status==='approved'){
+  if(profile?.role!=='admin')return say('Solo un administrador puede aprobar desarrolladores');
+  const {data:person,error:personError}=await sb.from('profiles').update({role:'developer'}).eq('id',app.user_id).select('id').maybeSingle();
+  if(personError||!person)return say('No se pudo asignar el rol de desarrollador: '+(personError?.message||'perfil no encontrado'));
+ }
+ const {error}=await sb.from('developer_applications').update({status,reviewed_by:user.id,reviewed_at:new Date().toISOString(),rejection_reason:status==='rejected'?'Solicitud rechazada por moderación':null}).eq('id',id).eq('status','pending');
+ if(error){if(status==='approved')await sb.from('profiles').update({role:'user'}).eq('id',app.user_id);return say('No se pudo cerrar la solicitud: '+error.message)}
+ say(status==='approved'?'¡Desarrollador aprobado! Ya puede publicar juegos.':'Solicitud de desarrollador rechazada.');
+ await loadDeveloperApplications();
+}
+async function submitDeveloperApplication(){
+ if(!user)return say('Inicia sesión primero');
+ if(profile?.role!=='user')return say('Tu cuenta ya tiene un rol de equipo o desarrollador.');
+ const message=$('devMessage').value.trim(),portfolio=$('devPortfolio').value.trim();
+ const {data:existing,error:checkError}=await sb.from('developer_applications').select('id,status').eq('user_id',user.id).in('status',['pending','approved']).maybeSingle();
+ if(checkError)return say(checkError.message);
+ if(existing)return say(existing.status==='approved'?'Tu cuenta ya está aprobada como desarrollador.':'Ya tienes una solicitud pendiente.');
+ const {error}=await sb.from('developer_applications').insert({user_id:user.id,message,portfolio_url:portfolio||null});
+ if(error)return say('No se pudo enviar la solicitud: '+error.message);
+ $('devMessage').value='';$('devPortfolio').value='';$('devApplyStatus').textContent='Solicitud enviada. El equipo de Pixelia la revisará.';
+ say('Solicitud enviada a revisión.');
+}
+async function loadMyDeveloperApplication(){
+ const host=$('developerApply');if(!host)return;
+ if(!user){host.classList.add('hidden');return}
+ host.classList.remove('hidden');
+ if(profile?.role==='developer'){host.innerHTML='<h3>✓ Cuenta de desarrollador aprobada</h3><p>Ya puedes publicar juegos en Pixelia.</p>';return}
+ if(profile?.role==='admin'||profile?.role==='moderator'){host.innerHTML='<h3>Cuenta del equipo Pixelia</h3><p>Tu cuenta tiene permisos de moderación.</p>';return}
+ const {data,error}=await sb.from('developer_applications').select('status,rejection_reason').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
+ if(error)return;
+ if(data?.status==='pending')host.innerHTML='<h3>Solicitud en revisión</h3><p>Te avisaremos cuando el equipo la revise.</p>';
+ else if(data?.status==='approved')host.innerHTML='<h3>✓ Cuenta de desarrollador aprobada</h3><p>Ya puedes publicar juegos.</p>';
+ else if(data?.status==='rejected')$('devApplyStatus').textContent='Tu solicitud anterior fue rechazada. Puedes volver a solicitarla.';
+}
+function closeModal(){$('modal').classList.add('hidden')}
+function showModal(title,body){$('modalTitle').textContent=title;$('modalBody').textContent=body;$('modal').classList.remove('hidden')}
+const originalView=view;
+view=function(id){originalView(id);if(id==='account')loadMyDeveloperApplication();};
+sessionLoad();
+</script></body></html>

@@ -1,0 +1,32 @@
+{
+  "name": "pixelia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pixelia web app wrapped for Android with Capacitor",
+  "main": "index.html",
+  "scripts": {
+    "web:prepare": "node scripts/prepare-web.mjs",
+    "android:prepare": "npm run web:prepare && cap sync android",
+    "android:build": "npm run android:prepare && cd android && ./gradlew --no-daemon assembleDebug"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/colombianstudiosoffcial-oss/Pixelia-final-version.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/colombianstudiosoffcial-oss/Pixelia-final-version/issues"
+  },
+  "homepage": "https://github.com/colombianstudiosoffcial-oss/Pixelia-final-version#readme",
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "8.6.3"
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pixelia</string>
+    <string name="title_activity_main">Pixelia</string>
+    <string name="package_name">com.colombianstudios.pixelia</string>
+    <string name="custom_url_scheme">com.colombianstudios.pixelia</string>
+</resources>
